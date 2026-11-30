@@ -78,7 +78,7 @@ class WPMozo_Product_Carousel_For_Woocommerce {
 		if ( defined( 'WPMOZO_PRODUCT_CAROUSEL_VERSION' ) ) {
 			$this->version = WPMOZO_PRODUCT_CAROUSEL_VERSION;
 		} else {
-			$this->version = '1.1.0';
+			$this->version = '1.1.1';
 		}
 		$this->plugin_name = 'wpmozo-product-carousel-for-woocommerce';
 
@@ -124,6 +124,11 @@ class WPMozo_Product_Carousel_For_Woocommerce {
 
 		$this->classes['i18n'] = $wpmozo_i18n;
 		$this->classes['init'] = $wpmozo_init;
+
+		if ( is_admin() ) {
+			include_once WPMOZO_PRODUCT_CAROUSEL_INC_DIR_PATH . 'class-wpmozo-product-carousel-notice.php';
+			$this->classes['notice'] = new WPMozo_Product_Carousel_Notice();
+		}
 
 	}
 

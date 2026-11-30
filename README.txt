@@ -3,7 +3,7 @@ Contributors: elicus
 Tags: gutenberg blocks, woocommerce slider, product carousel, woocommerce product slider, gutenberg product slider
 Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -123,7 +123,17 @@ While automatic updates typically occur without a hitch, it's always wise to bac
 
 Should you run into any display issues with the carousel after updating, it may help to flush the permalinks. To do this, go to **WordPress** > **Settings** > **Permalinks** and click “**Save**.” This action often resolves any permalink-related issues post-update.
 
+== External services ==
+This plugin connects to wpmozo.com only if you ask it to, to sign you up for setup tips and release news by email.
+
+Seven days after activation, a notice on the Plugins screen offers the sign-up, with your admin email address filled in. Nothing is sent until you click "Send me tips". When you do, the plugin sends the email address you entered, the plugin's name and version, and your site's address to https://wpmozo.com/wp-json/wpmozo/v1/subscribe. Nothing else is sent, and nothing is sent again after that.
+
+This service is provided by WPMozo: [Terms of Service](https://wpmozo.com/terms-of-service/), [Privacy Policy](https://wpmozo.com/privacy-policy/).
+
 == Upgrade Notice ==
+= 1.1.1 =
+Adds a dismissible notice on the Plugins screen asking for a review and offering setup tips by email. Nothing is sent to wpmozo.com unless you ask for the emails.
+
 = 1.1.0 =
 Adds hand-picked, related, upsell and cross-sell carousels, transition speed and fade, and keyboard and screen reader improvements. Fixes hidden products showing in the carousel and off-center slides on Astra.
 
@@ -164,6 +174,9 @@ The above copyright notice and this permission notice shall be included in all c
 The software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the authors or copyright holders be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the software or the use or other dealings in the software.
 
 == Changelog ==
+= 1.1.1 - 2026-11-30 =
+* Added: A notice on the Plugins screen, shown 7 days after activation, asking for a review on WordPress.org and offering setup tips and release news by email. It can be dismissed, and nothing is sent to wpmozo.com unless you click "Send me tips".
+
 = 1.1.0 - 2026-11-24 =
 * Added: Selected Products view type, to hand-pick the products a carousel shows, in the order you pick them.
 * Added: Related Products, Upsells and Cross-sells view types for product pages. On a product that has none, the carousel is left out of the page.

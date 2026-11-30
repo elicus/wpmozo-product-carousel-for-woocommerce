@@ -1,5 +1,8 @@
 Changelog for WPMozo Product Carousel for WooCommerce
 
+Version 1.1.1 - November 30th, 2026
+- Added: A notice on the Plugins screen, shown 7 days after activation, asking for a review on WordPress.org and offering setup tips and release news by email. It can be dismissed, and nothing is sent to wpmozo.com unless you click "Send me tips".
+
 Version 1.1.0 - November 24th, 2026
 - Added: Selected Products view type, to hand-pick the products a carousel shows, in the order you pick them.
 - Added: Related Products, Upsells and Cross-sells view types for product pages. On a product that has none, the carousel is left out of the page.

@@ -3,7 +3,7 @@
  * Remove the plugin's options when it is deleted.
  *
  * @link       https://elicus.com
- * @since      1.1.1
+ * @since      1.1.0
  *
  * @package    WPMozo_Product_Carousel_For_Woocommerce
  */

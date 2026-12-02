@@ -3,7 +3,7 @@
  * The review request and email opt-in notice.
  *
  * @link       https://elicus.com
- * @since      1.1.1
+ * @since      1.1.0
  *
  * @package    WPMozo_Product_Carousel_For_Woocommerce
  * @subpackage WPMozo_Product_Carousel_For_Woocommerce/includes
@@ -15,7 +15,7 @@
  *
  * Nothing is sent to wpmozo.com until the admin clicks "Send me tips".
  *
- * @since      1.1.1
+ * @since      1.1.0
  * @package    WPMozo_Product_Carousel_For_Woocommerce
  * @subpackage WPMozo_Product_Carousel_For_Woocommerce/includes
  * @author     Elicus <hello@elicus.com>
@@ -40,7 +40,7 @@ class WPMozo_Product_Carousel_Notice {
 	 * snoozed_until: Unix time the "Maybe later" snooze ends.
 	 * subscribed:    true once wpmozo.com confirmed the email sign-up.
 	 *
-	 * @since 1.1.1
+	 * @since 1.1.0
 	 * @return array
 	 */
 	private function get_state() {
@@ -58,7 +58,7 @@ class WPMozo_Product_Carousel_Notice {
 	/**
 	 * Save the notice state.
 	 *
-	 * @since 1.1.1
+	 * @since 1.1.0
 	 * @param array $state The notice state.
 	 */
 	private function save_state( $state ) {
@@ -68,7 +68,7 @@ class WPMozo_Product_Carousel_Notice {
 	/**
 	 * Whether the notice should be shown on the current screen.
 	 *
-	 * @since 1.1.1
+	 * @since 1.1.0
 	 * @return bool
 	 */
 	private function should_show() {
@@ -84,7 +84,7 @@ class WPMozo_Product_Carousel_Notice {
 		}
 
 		// Not set in an activation hook: those don't run on updates, so sites updating
-		// from 1.1.0 or older would never get a start date. The redirect after
+		// from 1.0.0 would never get a start date. The redirect after
 		// activating lands on this screen, so new installs are covered too.
 		$activated = (int) get_option( self::ACTIVATED_OPTION, 0 );
 		if ( ! $activated ) {
@@ -112,7 +112,7 @@ class WPMozo_Product_Carousel_Notice {
 	/**
 	 * Print the notice.
 	 *
-	 * @since 1.1.1
+	 * @since 1.1.0
 	 */
 	public function wpmozo_render_notice() {
 
@@ -175,7 +175,7 @@ class WPMozo_Product_Carousel_Notice {
 	 * "Maybe later" snoozes the whole notice for 30 days, once. The second time it
 	 * comes back, any answer hides it for good, and so does the close button.
 	 *
-	 * @since 1.1.1
+	 * @since 1.1.0
 	 */
 	public function wpmozo_ajax_review() {
 
@@ -207,7 +207,7 @@ class WPMozo_Product_Carousel_Notice {
 	/**
 	 * Sign the admin up for email tips on wpmozo.com.
 	 *
-	 * @since 1.1.1
+	 * @since 1.1.0
 	 */
 	public function wpmozo_ajax_subscribe() {
 
@@ -257,7 +257,7 @@ class WPMozo_Product_Carousel_Notice {
 	/**
 	 * Add all hooks.
 	 *
-	 * @since 1.1.1
+	 * @since 1.1.0
 	 * @param array $loader The instance of loader class.
 	 * @param array $instance The instance of this class.
 	 */

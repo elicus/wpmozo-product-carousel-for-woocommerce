@@ -3,7 +3,7 @@ Contributors: elicus
 Tags: gutenberg blocks, woocommerce slider, product carousel, woocommerce product slider, gutenberg product slider
 Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 1.1.1
+Stable tag: 1.1.0
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -131,9 +131,6 @@ Seven days after activation, a notice on the Plugins screen offers the sign-up, 
 This service is provided by WPMozo: [Terms of Service](https://wpmozo.com/terms-of-service/), [Privacy Policy](https://wpmozo.com/privacy-policy/).
 
 == Upgrade Notice ==
-= 1.1.1 =
-Adds a dismissible notice on the Plugins screen asking for a review and offering setup tips by email. Nothing is sent to wpmozo.com unless you ask for the emails.
-
 = 1.1.0 =
 Adds hand-picked, related, upsell and cross-sell carousels, transition speed and fade, and keyboard and screen reader improvements. Fixes hidden products showing in the carousel and off-center slides on Astra.
 
@@ -174,10 +171,7 @@ The above copyright notice and this permission notice shall be included in all c
 The software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the authors or copyright holders be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the software or the use or other dealings in the software.
 
 == Changelog ==
-= 1.1.1 - 2026-11-30 =
-* Added: A notice on the Plugins screen, shown 7 days after activation, asking for a review on WordPress.org and offering setup tips and release news by email. It can be dismissed, and nothing is sent to wpmozo.com unless you click "Send me tips".
-
-= 1.1.0 - 2026-11-24 =
+= 1.1.0 - 2026-12-02 =
 * Added: Selected Products view type, to hand-pick the products a carousel shows, in the order you pick them.
 * Added: Related Products, Upsells and Cross-sells view types for product pages. On a product that has none, the carousel is left out of the page.
 * Added: Exclude Products, Exclude Categories and Exclude Current Product settings.
@@ -189,6 +183,7 @@ The software is provided "as is", without warranty of any kind, express or impli
 * Added: Astra and Divi theme support. With Astra, the show/hide settings and layouts work with Astra's shop layout and the editor preview uses Astra's WooCommerce styles. With Divi, the editor preview loads Divi's styles.
 * Added: Documentation and Live Demo links in the plugin's row on the Plugins screen.
 * Added: Declared compatibility with WooCommerce High-Performance Order Storage (HPOS) and the Cart and Checkout blocks.
+* Added: A notice on the Plugins screen, shown 7 days after activation, asking for a review on WordPress.org and offering setup tips and release news by email. It can be dismissed, and nothing is sent to wpmozo.com unless you click "Send me tips".
 * Improved: Tested with WordPress 7.1 and WooCommerce 11.3.
 * Improved: Accessibility. The arrow keys move the carousel while it has keyboard focus, autoplay holds still while a product in it has focus and does not start for visitors who prefer reduced motion, and the screen reader labels can now be translated.
 * Fixed: On themes that add a left margin to lists, such as Astra, slides were pushed off-center and cut off on the right.

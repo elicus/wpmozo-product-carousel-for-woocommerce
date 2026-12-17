@@ -2,9 +2,9 @@
 Contributors: elicus
 Tags: gutenberg blocks, woocommerce slider, product carousel, woocommerce product slider, gutenberg product slider
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.1.0
-Requires PHP: 7.0
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,7 +72,7 @@ Do you like our plugin?
 - Connect with us on [Facebook](https://www.facebook.com/helloelicus "Facebook")!
 - Follow us on [Twitter](https://twitter.com/helloelicus "Twitter")!
 - Join our [YouTube](https://www.youtube.com/channel/UCOVS7z4-XeyiUcVDhYkIMNw "YouTube") channel
-- Rate us on [WordPress](https://wordpress.org/support/plugin/wpmozo-product-carousel-for-woocommerce/reviews/?rate=5#new-post "Rate our plugin").
+- Share your feedback on [WordPress](https://wordpress.org/support/plugin/wpmozo-product-carousel-for-woocommerce/reviews/#new-post "Review our plugin").
 
 == Screenshots ==
 1. The WPMozo Product Carousel block in the Gutenberg editor, ready for you to create your carousel.

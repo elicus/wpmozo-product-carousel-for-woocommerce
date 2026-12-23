@@ -14,6 +14,8 @@
  * @wordpress-plugin
  * Plugin Name:       WPMozo Product Carousel for WooCommerce
  * Requires Plugins:  woocommerce
+ * Requires at least: 6.3
+ * Requires PHP:      7.4
  * Plugin URI:        https://wpmozo.com/product/wpmozo-product-carousel-for-woocommerce
  * Description:       This plugin will create gutenberg block for woocommerce product carousel.
  * Version:           1.1.0

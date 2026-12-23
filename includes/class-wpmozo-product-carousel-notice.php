@@ -9,6 +9,11 @@
  * @subpackage WPMozo_Product_Carousel_For_Woocommerce/includes
  */
 
+// If this file is called directly, abort.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Shows one dismissible notice on the Plugins screen, 7 days after activation,
  * asking for a review on WordPress.org and offering an email opt-in.

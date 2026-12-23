@@ -9,6 +9,11 @@
  * @subpackage WPMozo_Product_Carousel_For_Woocommerce/includes
  */
 
+// If this file is called directly, abort.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * This class responsible for defining all actions for WP initialization of the plugin.
  *

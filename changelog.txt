@@ -1,7 +1,7 @@
 Changelog for WPMozo Product Carousel for WooCommerce
 
 = 1.1.0 =
-Release date: Unreleased
+Release date: 23rd December 2026
 * NEW: Selected Products view type, to hand-pick the products a carousel shows and their order.
 * NEW: Related Products, Upsells and Cross-sells view types for product pages.
 * NEW: Astra and Divi theme support, on the frontend and in the editor preview.

@@ -103,7 +103,7 @@ While we strive for maximum compatibility, there can always be specific cases. I
 
 == Installation ==
 ### Minimum Requirements
-PHP 7.0 or greater is required (PHP 7.3 or greater is recommended)
+PHP 7.4 or greater is required
 MySQL 5.6 or greater, OR MariaDB version 10.1 or greater, is required
 For a detailed list of server requirements, please refer to the official WordPress requirements documentation.
 
@@ -172,7 +172,7 @@ The software is provided "as is", without warranty of any kind, express or impli
 
 == Changelog ==
 = 1.1.0 =
-Release date: Unreleased
+Release date: 23rd December 2026
 * NEW: Selected Products view type, to hand-pick the products a carousel shows and their order.
 * NEW: Related Products, Upsells and Cross-sells view types for product pages.
 * NEW: Astra and Divi theme support, on the frontend and in the editor preview.

@@ -748,7 +748,7 @@ import WpmozoProductPicker from '../src/components/wpmozo-product-picker/wpmozo-
      * and pins the arrows there directly, so it stays correct regardless
      * of container width or how any one title wraps.
      *
-     * @since 1.0.1
+     * @since 1.1.0
      */
     function alignNavArrowsToImage( selector ){
         let $carousel = getEditorRoot().find('#'+selector),

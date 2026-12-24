@@ -198,7 +198,6 @@ Release date: 25th December 2026
 * FIXED: Resolved an issue where invalid block attribute types caused PHP notices when WP_DEBUG is enabled.
 * FIXED: Resolved an issue where the loop could get stuck when Slides to Scroll was higher than the number of columns.
 * FIXED: Resolved an issue where the arrows could stop working with Loop enabled and too few products.
-* FIXED: Resolved an issue where the loop setting was not re-checked when the screen size changed.
 * FIXED: Resolved an issue where products hidden from the catalog were shown in the carousel.
 * FIXED: Resolved an issue where the "Hide out of stock items from the catalog" setting was ignored.
 * FIXED: Resolved an issue where the Sale Products view showed every product when none were on sale.

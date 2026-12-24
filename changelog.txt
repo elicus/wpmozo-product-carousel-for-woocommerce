@@ -1,0 +1,41 @@
+Changelog for WPMozo Product Carousel for WooCommerce
+
+= 1.1.0 =
+Release date: 25th December 2026
+* NEW: Selected Products view type, to hand-pick the products a carousel shows and their order.
+* NEW: Related Products, Upsells and Cross-sells view types for product pages.
+* NEW: Astra and Divi theme support, on the frontend and in the editor preview.
+* ADDED: Exclude Products, Exclude Categories and Exclude Current Product settings.
+* ADDED: Transition Speed setting to control how fast slides move.
+* ADDED: Fade transition effect for carousels showing one product at a time.
+* ADDED: Pause on Hover option for autoplay.
+* ADDED: Hide Arrows on Mobile option, for screens under 480px wide.
+* ADDED: Separate colors for active and inactive pagination bullets, and for the progress bar's fill and track.
+* ADDED: Documentation and Live Demo links in the plugin's row on the Plugins screen.
+* IMPROVEMENT: Tested with WordPress 7.2 and WooCommerce 11.3.
+* IMPROVEMENT: The plugin now requires PHP 7.4 or newer.
+* IMPROVEMENT: Declared compatibility with WooCommerce High-Performance Order Storage (HPOS) and the Cart and Checkout blocks.
+* IMPROVEMENT: The arrow keys move the carousel while it has keyboard focus.
+* IMPROVEMENT: Autoplay pauses while a product has focus, and does not start for visitors who prefer reduced motion.
+* IMPROVEMENT: The screen reader labels can now be translated.
+* IMPROVEMENT: The plugin now includes the readable version of every minified script and stylesheet, and the block's source in the src folder.
+* FIXED: Improved security by blocking direct access to more of the plugin's PHP files.
+* FIXED: Resolved an issue where a carousel without a saved block ID could show a PHP warning.
+* FIXED: Resolved an issue where slides were off-center and cut off on themes that add a left margin to lists, such as Astra.
+* FIXED: Resolved an issue where separate corner values for the out-of-stock label's border radius were ignored on the frontend.
+* FIXED: Resolved an issue where invalid block attribute types caused PHP notices when WP_DEBUG is enabled.
+* FIXED: Resolved an issue where the loop could get stuck when Slides to Scroll was higher than the number of columns.
+* FIXED: Resolved an issue where the arrows could stop working with Loop enabled and too few products.
+* FIXED: Resolved an issue where the loop setting was not re-checked when the screen size changed.
+* FIXED: Resolved an issue where products hidden from the catalog were shown in the carousel.
+* FIXED: Resolved an issue where the "Hide out of stock items from the catalog" setting was ignored.
+* FIXED: Resolved an issue where the Sale Products view showed every product when none were on sale.
+* FIXED: Resolved an issue where the quick view price color setting was not saved.
+* FIXED: Resolved an issue where custom sale badge text did not work on translated sites and some themes.
+* FIXED: Resolved an issue where the "All product components have been deactivated" notice could not be translated.
+* FIXED: Resolved an issue where "Number of Products" was misspelled in the block's Query Settings.
+* FIXED: Resolved an issue where the readme's third-party credits had incorrect Swiper file paths.
+
+= 1.0.0 =
+Release date: 27th February 2024
+* NEW: Initial release.

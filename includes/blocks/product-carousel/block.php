@@ -32,7 +32,9 @@ function wpmozo_product_carousel_render_callback( $args ) {
 	$admin_class                      = ' loading';
 	$addi_classes                     = isset( $args['className'] ) ? ' ' . $args['className'] : '';
 	$equal_height                     = ( isset( $args['EqualSlideHeight'] ) && $args['EqualSlideHeight'] ) ? ' equal-slide-height' : '';
-	$is_display_products              = wpmozo_product_carousel_is_display_products( $args );
+	$hide_nav_mobile                  = ! empty( $args['HideNavigationOnMobile'] ) ? ' hide-nav-mobile' : '';
+	$client_id                        = ! empty( $args['clientId'] ) ? $args['clientId'] : wp_unique_id();
+	$is_display_products             = wpmozo_product_carousel_is_display_products( $args );
 	$wpmozo_product_carousel_is_admin = ( isset( $_GET['context'] ) && 'edit' === $_GET['context'] ) // phpcs:ignore
 	? true : false;
 
@@ -42,7 +44,7 @@ function wpmozo_product_carousel_render_callback( $args ) {
 		<?php if ( $wpmozo_product_carousel_is_admin ) { ?>
 			<?php do_action( 'wpmozo_product_carousel_before_noelements', $args ); ?>
 				<div class="wpmozo-products-wrap wpmozo-products-noelements-wrap">
-					<p class="wpmozo-products-noelements"><?php echo esc_html( apply_filters( 'wpmozo_product_carousel_noelements_text', __( 'All product components have been deactivated through the display settings.', 'wpmozo-products-for-woocommerce' ) ) ); ?></p>
+					<p class="wpmozo-products-noelements"><?php echo esc_html( apply_filters( 'wpmozo_product_carousel_noelements_text', __( 'All product components have been deactivated through the display settings.', 'wpmozo-product-carousel-for-woocommerce' ) ) ); ?></p>
 				</div>
 			<?php do_action( 'wpmozo_product_carousel_after_noelements', $args ); ?>
 		<?php } ?>
@@ -62,7 +64,7 @@ function wpmozo_product_carousel_render_callback( $args ) {
 		<?php wpmozo_product_carousel_before_hooks( $args ); ?>
 		<?php do_action( 'wpmozo_product_carousel_before_wraper', $args ); ?>
 
-		<div class="wpmozo-product-carousel-wrap woocommerce swiper <?php echo esc_attr( $args['Layout'] ); ?><?php echo esc_attr( $admin_class ); ?><?php echo esc_attr( $addi_classes ); ?><?php echo esc_attr( $equal_height ); ?>" data-atts='<?php echo esc_attr( wp_json_encode( $args ) ); ?>' id="wpmozo_<?php echo esc_attr( $args['clientId'] ); ?>">
+		<div class="wpmozo-product-carousel-wrap woocommerce swiper <?php echo esc_attr( $args['Layout'] ); ?><?php echo esc_attr( $admin_class ); ?><?php echo esc_attr( $addi_classes ); ?><?php echo esc_attr( $equal_height ); ?><?php echo esc_attr( $hide_nav_mobile ); ?>" data-atts='<?php echo esc_attr( wp_json_encode( $args ) ); ?>' id="wpmozo_<?php echo esc_attr( $client_id ); ?>">
 
 			<?php wpmozo_product_carousel_display_loader( $args ); ?>
 
@@ -98,17 +100,25 @@ function wpmozo_product_carousel_render_callback( $args ) {
 		<?php wpmozo_product_carousel_after_hooks( $args ); ?>
 		<?php do_action( 'wpmozo_product_carousel_after_wraper', $args ); ?>
 
-	<?php } else { ?>
+	<?php
+	// Plenty of products have no related products, upsells or cross-sells; those pages
+	// get nothing at all rather than a "No products found." notice.
+	} elseif ( $wpmozo_product_carousel_is_admin || ! wpmozo_product_carousel_is_product_page_type( $args['ProductViewType'] ) ) {
+		$nofound_text = __( 'No products found.', 'wpmozo-product-carousel-for-woocommerce' );
+		if ( $wpmozo_product_carousel_is_admin && 'selected' === $args['ProductViewType'] && empty( $args['IncludeProducts'] ) ) {
+			$nofound_text = __( 'Choose the products to show under Query Settings.', 'wpmozo-product-carousel-for-woocommerce' );
+		}
+		?>
 		<?php do_action( 'wpmozo_product_carousel_before_nofound', $args ); ?>
 			<div class="wpmozo-product-carousel-nofound-wrap">
-				<p class="wpmozo-product-carousel-nofound"><?php echo esc_html( apply_filters( 'wpmozo_product_carousel_nofound_text', __( 'No products found.', 'wpmozo-product-carousel-for-woocommerce' ) ) ); ?></p>
+				<p class="wpmozo-product-carousel-nofound"><?php echo esc_html( apply_filters( 'wpmozo_product_carousel_nofound_text', $nofound_text ) ); ?></p>
 			</div>
 		<?php do_action( 'wpmozo_product_carousel_after_nofound', $args ); ?>
 	<?php } ?>
 	<?php
 
 	wc_reset_loop();
-	wp_reset_query();
+	wp_reset_postdata();
 
 	return ob_get_clean();
 

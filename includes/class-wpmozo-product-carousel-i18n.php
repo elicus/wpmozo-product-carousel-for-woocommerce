@@ -12,6 +12,11 @@
  * @subpackage WPMozo_Product_Carousel_For_Woocommerce/includes
  */
 
+// If this file is called directly, abort.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Define the internationalization functionality.
  *

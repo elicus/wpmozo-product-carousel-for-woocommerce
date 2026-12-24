@@ -5,6 +5,7 @@ import WpmozoColorPicker from '../src/components/wpmozo-colorpicker/wpmozo-color
 import WpmozoDimensions from '../src/components/wpmozo-dimensions/wpmozo-dimensions';
 import WpmozoSize from '../src/components/wpmozo-size/wpmozo-size';
 import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
+import WpmozoProductPicker from '../src/components/wpmozo-product-picker/wpmozo-product-picker';
 
 ( function(blocks, editor, element, components) {
 
@@ -362,10 +363,12 @@ import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
         }
 
         let loopEnabled = !! attributes.Loop,
-            slidesCount = swiperWraper.find('.swiper-wrapper > .swiper-slide').length;
+            slidesCount = swiperWraper.find('.swiper-wrapper > .swiper-slide').length,
+            fade = wpmozo_is_fade( attributes );
 
         var sw_obj = {
             loop: loopEnabled,
+            speed: parseInt( attributes.Speed, 10 ) || 300,
             on: {
                 breakpoint: function(swiper){
                     wpmozo_sync_loop( swiper, loopEnabled, slidesCount );
@@ -509,15 +512,21 @@ import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
                 }
             },
             breakpoints: {
-                0: wpmozo_breakpoint_params( mobileSett.Columns, mobileSett.SpaceBetween, mobileSett.SlidesToScroll ),
-                480: wpmozo_breakpoint_params( tabletSett.Columns, tabletSett.SpaceBetween, tabletSett.SlidesToScroll ),
+                0: wpmozo_breakpoint_params( fade ? 1 : mobileSett.Columns, mobileSett.SpaceBetween, mobileSett.SlidesToScroll ),
+                480: wpmozo_breakpoint_params( fade ? 1 : tabletSett.Columns, tabletSett.SpaceBetween, tabletSett.SlidesToScroll ),
                 1025: wpmozo_breakpoint_params( attributes.Columns, attributes.SpaceBetween, attributes.SlidesToScroll ),
             }
+        }
+
+        if ( fade ) {
+            sw_obj.effect = 'fade';
+            sw_obj.fadeEffect = { crossFade: true };
         }
 
         if ( attributes.AutoPlay ) {
             sw_obj.autoplay = {
                delay: attributes.Delay,
+               pauseOnMouseEnter: !! attributes.PauseOnHover,
             };
         }
 
@@ -569,6 +578,19 @@ import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
             spaceBetween: spaceBetween,
             slidesPerGroup: Math.min( perGroup, perView ),
         };
+
+    }
+
+    /**
+     * Whether the carousel should fade instead of slide.
+     *
+     * Swiper's fade stacks every visible slide on top of each other, so it
+     * only works with one product on screen. Kept in step with the same
+     * helper in the frontend script.
+     */
+    function wpmozo_is_fade( attributes ){
+
+        return 'fade' === attributes.Effect && 1 === parseInt( attributes.Columns, 10 );
 
     }
 
@@ -793,6 +815,10 @@ import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
                 product_tag_options = product_tags.map( value => value.name );
             }
 
+            let isProductPageType = [ 'related', 'upsells', 'cross_sells' ].indexOf( attributes.ProductViewType ) > -1,
+                // These view types set their own order, so Order By and Order would do nothing there.
+                canChooseOrder = [ 'best_selling', 'top_rated', 'selected' ].indexOf( attributes.ProductViewType ) === -1;
+
             let add_to_cart_selector = '.add_to_cart_button';
             if ( ProductTypes.length ) {
                 jQuery.each(ProductTypes, function(key, type){
@@ -930,7 +956,12 @@ import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
                                 min: 1,
                                 label: __( 'Columns', 'wpmozo-product-carousel-for-woocommerce' ),
                                 onChange: function( NewColumns ) {
-                                    setAttributes( { Columns: NewColumns } );
+                                    let changes = { Columns: NewColumns };
+                                    // Fade can't show more than one product, so don't leave it selected and silently ignored.
+                                    if ( NewColumns > 1 && 'fade' === attributes.Effect ) {
+                                        changes.Effect = 'slide';
+                                    }
+                                    setAttributes( changes );
                                 },
                             }
                         ),
@@ -965,6 +996,48 @@ import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
                             }
                         ),
                         el(
+                            SelectControl,
+                            {
+                                key: 'wpmozo-product-carousel-effect',
+                                label: __( 'Transition Effect', 'wpmozo-product-carousel-for-woocommerce' ),
+                                value: attributes.Effect,
+                                options: [
+                                    {
+                                        label: __( 'Slide', 'wpmozo-product-carousel-for-woocommerce' ),
+                                        value: 'slide',
+                                    },
+                                    {
+                                        label: __( 'Fade', 'wpmozo-product-carousel-for-woocommerce' ),
+                                        value: 'fade',
+                                        disabled: parseInt( attributes.Columns, 10 ) > 1,
+                                    },
+                                ],
+                                help: parseInt( attributes.Columns, 10 ) > 1
+                                    ? __( 'Set Columns to 1 to use Fade.', 'wpmozo-product-carousel-for-woocommerce' )
+                                    : ( 'fade' === attributes.Effect ? __( 'Fade shows one product at a time on every screen size.', 'wpmozo-product-carousel-for-woocommerce' ) : '' ),
+                                onChange: function( NewEffect ) {
+                                    setAttributes( { Effect: NewEffect } );
+                                },
+                            }
+                        ),
+                        el(
+                            RangeControl,
+                            {
+                                key: 'wpmozo-product-carousel-speed',
+                                value: attributes.Speed,
+                                allowReset: true,
+                                initialPosition: parseInt(GetAttributes.Speed.default),
+                                resetFallbackValue: parseInt(GetAttributes.Speed.default),
+                                min: 100,
+                                max: 3000,
+                                step: 50,
+                                label: __( 'Transition Speed (ms)', 'wpmozo-product-carousel-for-woocommerce' ),
+                                onChange: function( NewSpeed ) {
+                                    setAttributes( { Speed: NewSpeed } );
+                                },
+                            }
+                        ),
+                        el(
                             ToggleControl,
                             {
                                 checked: attributes.AutoPlay, 
@@ -983,6 +1056,17 @@ import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
                                     label: __( 'Delay of Animation', 'wpmozo-product-carousel-for-woocommerce' ),
                                     onChange: function( NewDelay ) {
                                         setAttributes( { Delay: NewDelay } );
+                                    },
+                                }
+                            ),
+                        attributes.AutoPlay &&
+                            el(
+                                ToggleControl,
+                                {
+                                    checked: attributes.PauseOnHover,
+                                    label: __( 'Pause on Hover', 'wpmozo-product-carousel-for-woocommerce' ),
+                                    onChange: function( NewPauseOnHover ) {
+                                        setAttributes( { PauseOnHover: NewPauseOnHover } );
                                     },
                                 }
                             ),
@@ -1006,6 +1090,18 @@ import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
                                 },
                             }
                         ),
+                        attributes.ShowNavigation &&
+                            el(
+                                ToggleControl,
+                                {
+                                    checked: attributes.HideNavigationOnMobile,
+                                    label: __( 'Hide Arrows on Mobile', 'wpmozo-product-carousel-for-woocommerce' ),
+                                    help: __( 'Below 480px wide, visitors swipe instead.', 'wpmozo-product-carousel-for-woocommerce' ),
+                                    onChange: function( NewHideNavigationOnMobile ) {
+                                        setAttributes( { HideNavigationOnMobile: NewHideNavigationOnMobile } );
+                                    },
+                                }
+                            ),
                         el(
                             ToggleControl,
                             {
@@ -1167,24 +1263,41 @@ import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
                                 label: __( 'Product View Type', 'wpmozo-product-carousel-for-woocommerce'),
                                 value: attributes.ProductViewType,
                                 options: GetProductViewTypeOptions,
+                                help: isProductPageType
+                                    ? __( 'Based on the product being viewed, so it only shows on product pages. The editor shows sample products.', 'wpmozo-product-carousel-for-woocommerce' )
+                                    : '',
                                 onChange: function( NewProductViewType ) {
                                     setAttributes( { ProductViewType: NewProductViewType } );
                                 },
                             },
                         ),
+                        'selected' === attributes.ProductViewType &&
+                            el(
+                                WpmozoProductPicker,
+                                {
+                                    key: 'wpmozo-product-carousel-include-products',
+                                    label: __( 'Products', 'wpmozo-product-carousel-for-woocommerce' ),
+                                    help: __( 'Shown in the order you add them.', 'wpmozo-product-carousel-for-woocommerce' ),
+                                    value: attributes.IncludeProducts,
+                                    onChange: function( NewIncludeProducts ) {
+                                        setAttributes( { IncludeProducts: NewIncludeProducts } );
+                                    },
+                                }
+                            ),
+                        'selected' !== attributes.ProductViewType &&
                         el(
                             TextControl,
                             {
                                 key: 'wpmozo-product-carousel-products',
                                 value: attributes.NumberOfProducts,
-                                label: __( 'Number of Porducts', 'wpmozo-product-carousel-for-woocommerce' ),
+                                label: __( 'Number of Products', 'wpmozo-product-carousel-for-woocommerce' ),
                                 onChange: function( NewNumberOfProducts ) {
                                     setAttributes( { NumberOfProducts: NewNumberOfProducts } );
                                 },
                                 help: __( 'Enter -1 to show a list of all products.', 'wpmozo-product-carousel-for-woocommerce' ),
                             }
                         ),
-                       'best_selling' !== attributes.ProductViewType && 'top_rated' !== attributes.ProductViewType &&
+                       canChooseOrder &&
                             el(
                                 SelectControl,
                                 {
@@ -1197,7 +1310,7 @@ import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
                                     },
                                 },
                             ),
-                        'best_selling' !== attributes.ProductViewType && 'top_rated' !== attributes.ProductViewType &&
+                        canChooseOrder &&
                             el(
                                 SelectControl,
                                 {
@@ -1262,6 +1375,40 @@ import WpmozoBorder from '../src/components/wpmozo-border/wpmozo-border';
                                 },
                             },
                         ),
+                        el(
+                            FormTokenField,
+                            {
+                                value: attributes.ExcludeCategories,
+                                suggestions: product_cat_options,
+                                label: __( 'Exclude Categories', 'wpmozo-product-carousel-for-woocommerce' ),
+                                onChange: function( NewCats ) {
+                                    setAttributes( { ExcludeCategories: NewCats } );
+                                },
+                            }
+                        ),
+                        el(
+                            WpmozoProductPicker,
+                            {
+                                key: 'wpmozo-product-carousel-exclude-products',
+                                label: __( 'Exclude Products', 'wpmozo-product-carousel-for-woocommerce' ),
+                                value: attributes.ExcludeProducts,
+                                onChange: function( NewExcludeProducts ) {
+                                    setAttributes( { ExcludeProducts: NewExcludeProducts } );
+                                },
+                            }
+                        ),
+                        ! isProductPageType &&
+                            el(
+                                ToggleControl,
+                                {
+                                    checked: attributes.ExcludeCurrentProduct,
+                                    label: __( 'Exclude Current Product', 'wpmozo-product-carousel-for-woocommerce' ),
+                                    help: __( 'On product pages, leave out the product being viewed.', 'wpmozo-product-carousel-for-woocommerce' ),
+                                    onChange: function( NewExcludeCurrentProduct ) {
+                                        setAttributes( { ExcludeCurrentProduct: NewExcludeCurrentProduct } );
+                                    },
+                                }
+                            ),
                         el(
                             ToggleControl,
                             {

@@ -35,6 +35,7 @@ function wpmozo_product_carousel_prepare_query_args( $args ) {
 	$tax_query  = array();
 	$tax_args   = array();
 	$meta_query = array();
+	$current_id = wpmozo_product_carousel_current_product_id();
 
 	if ( isset( $args['ProductViewType'] ) && ! empty( $args['ProductViewType'] ) ) {
 
@@ -48,8 +49,9 @@ function wpmozo_product_carousel_prepare_query_args( $args ) {
 				);
 				break;
 			case 'sale':
-				$sale_ids            = wc_get_product_ids_on_sale();
-				$qu_args['post__in'] = $sale_ids;
+				// WP_Query ignores an empty post__in and would return every product,
+				// so the 0 keeps the result empty when nothing is on sale.
+				$qu_args['post__in'] = array_merge( array( 0 ), wc_get_product_ids_on_sale() );
 				break;
 			case 'best_selling':
 				$qu_args['meta_key'] = 'total_sales';
@@ -61,6 +63,57 @@ function wpmozo_product_carousel_prepare_query_args( $args ) {
 				$qu_args['order']    = 'DESC';
 				$qu_args['orderby']  = 'meta_value_num';
 				break;
+			case 'selected':
+				$selected_ids              = wpmozo_product_carousel_id_list( isset( $args['IncludeProducts'] ) ? $args['IncludeProducts'] : array() );
+				$qu_args['post__in']       = array_merge( array( 0 ), $selected_ids );
+				$qu_args['orderby']        = 'post__in';
+				$qu_args['posts_per_page'] = max( 1, count( $selected_ids ) );
+				break;
+			case 'related':
+			case 'upsells':
+			case 'cross_sells':
+				$limit      = isset( $qu_args['posts_per_page'] ) ? $qu_args['posts_per_page'] : -1;
+				$source_ids = wpmozo_product_carousel_source_ids( $args['ProductViewType'], $current_id, $limit );
+				if ( null !== $source_ids ) {
+					$qu_args['post__in'] = array_merge( array( 0 ), $source_ids );
+				}
+				break;
+		}
+	}
+
+	// A plain WP_Query ignores catalog visibility, so "Hidden" and "Search results only"
+	// products would show up. Same rule WooCommerce applies to the shop page.
+	$visibility_term_ids = wc_get_product_visibility_term_ids();
+	$exclude_term_ids    = array( $visibility_term_ids['exclude-from-catalog'] );
+	if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
+		$exclude_term_ids[] = $visibility_term_ids['outofstock'];
+	}
+	$tax_query[] = array(
+		'taxonomy' => 'product_visibility',
+		'field'    => 'term_taxonomy_id',
+		'terms'    => $exclude_term_ids,
+		'operator' => 'NOT IN',
+	);
+
+	if ( ! empty( $args['ExcludeCategories'] ) ) {
+		$tax_query[] = array(
+			'taxonomy' => 'product_cat',
+			'field'    => 'name',
+			'terms'    => $args['ExcludeCategories'],
+			'operator' => 'NOT IN',
+		);
+	}
+
+	$exclude_ids = wpmozo_product_carousel_id_list( isset( $args['ExcludeProducts'] ) ? $args['ExcludeProducts'] : array() );
+	if ( ! empty( $args['ExcludeCurrentProduct'] ) && $current_id ) {
+		$exclude_ids[] = $current_id;
+	}
+	if ( ! empty( $exclude_ids ) ) {
+		// WP_Query ignores post__not_in whenever post__in is set, so take them out of post__in instead.
+		if ( isset( $qu_args['post__in'] ) ) {
+			$qu_args['post__in'] = array_values( array_diff( $qu_args['post__in'], $exclude_ids ) );
+		} else {
+			$qu_args['post__not_in'] = $exclude_ids;
 		}
 	}
 
@@ -112,15 +165,11 @@ function wpmozo_product_carousel_prepare_query_args( $args ) {
 		$qu_args['orderby'] = $args['OrderBy'];
 	}
 
-	if ( ! empty( $tax_query ) ) {
-		if ( ! empty( $tax_args ) ) {
-			$tax_query['relation'] = 'AND';
-			$tax_query[]           = $tax_args;
-		}
-		$qu_args['tax_query'] = $tax_query;
-	} elseif ( ! empty( $tax_args ) ) {
-		$qu_args['tax_query'] = $tax_args;
+	if ( ! empty( $tax_args ) ) {
+		$tax_query['relation'] = 'AND';
+		$tax_query[]           = $tax_args;
 	}
+	$qu_args['tax_query'] = $tax_query;
 
 	if ( ! empty( $meta_query ) ) {
 		$qu_args['meta_query'] = $meta_query;
@@ -128,6 +177,92 @@ function wpmozo_product_carousel_prepare_query_args( $args ) {
 
 	$qu_args = apply_filters( 'wpmozo_product_carousel_query_args', $qu_args, $args );
 	return $qu_args;
+
+}
+
+/**
+ * Turn a saved list of product IDs into clean positive integers.
+ *
+ * @since 1.1.0
+ * @param mixed $ids The saved IDs.
+ * @return array The product IDs.
+ */
+function wpmozo_product_carousel_id_list( $ids ) {
+
+	if ( ! is_array( $ids ) ) {
+		return array();
+	}
+
+	return array_values( array_filter( array_map( 'absint', $ids ) ) );
+
+}
+
+/**
+ * ID of the product being viewed, or 0 when this isn't a single product page.
+ *
+ * @since 1.1.0
+ * @return int The product ID.
+ */
+function wpmozo_product_carousel_current_product_id() {
+
+	return is_singular( 'product' ) ? (int) get_queried_object_id() : 0;
+
+}
+
+/**
+ * Whether the block is being rendered for the editor preview.
+ *
+ * @since 1.1.0
+ * @return bool
+ */
+function wpmozo_product_carousel_is_editor_preview() {
+
+	return isset( $_GET['context'] ) && 'edit' === $_GET['context']; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+}
+
+/**
+ * Whether the view type depends on the product being viewed.
+ *
+ * @since 1.1.0
+ * @param string $view_type The ProductViewType value.
+ * @return bool
+ */
+function wpmozo_product_carousel_is_product_page_type( $view_type ) {
+
+	return in_array( $view_type, array( 'related', 'upsells', 'cross_sells' ), true );
+
+}
+
+/**
+ * Related products, upsells or cross-sells of the product being viewed.
+ *
+ * The editor preview has no product to work from, so it returns null there and
+ * the caller leaves the query open, which shows sample products instead.
+ *
+ * @since 1.1.0
+ * @param string $view_type  related, upsells or cross_sells.
+ * @param int    $product_id The product being viewed.
+ * @param int    $limit      Number of products the carousel shows.
+ * @return array|null The product IDs, or null for the editor preview.
+ */
+function wpmozo_product_carousel_source_ids( $view_type, $product_id, $limit ) {
+
+	if ( ! $product_id ) {
+		return wpmozo_product_carousel_is_editor_preview() ? null : array();
+	}
+
+	if ( 'related' === $view_type ) {
+		$limit = (int) $limit;
+		return wc_get_related_products( $product_id, $limit > 0 ? $limit : -1 );
+	}
+
+	$product = wc_get_product( $product_id );
+	if ( ! $product ) {
+		return array();
+	}
+
+	return 'upsells' === $view_type ? $product->get_upsell_ids() : $product->get_cross_sell_ids();
 
 }
 
@@ -342,7 +477,6 @@ function wpmozo_product_carousel_image_size( $size ) {
 function wpmozo_product_carousel_sale_badge( $html, $post, $product ) {
 
 	global $wpmozo_product_carousel_args;
-	$sale_text = esc_html__( 'Sale!', 'woocommerce' );
 
 	if ( 'percentage' === $wpmozo_product_carousel_args['SaleBadgeType'] ) {
 		$percentages = array();
@@ -394,15 +528,38 @@ function wpmozo_product_carousel_sale_badge( $html, $post, $product ) {
 
 		}
 
-		$html = str_replace( $sale_text, $percentage, $html );
+		$html = wpmozo_product_carousel_set_badge_text( $html, $percentage );
 	} else {
-		$new_text = esc_html( $wpmozo_product_carousel_args['SaleLabelText'] );
-		$html     = str_replace( $sale_text, $new_text, $html );
+		$html = wpmozo_product_carousel_set_badge_text( $html, esc_html( $wpmozo_product_carousel_args['SaleLabelText'] ) );
 	}
 
 	$html = apply_filters( 'wpmozo_product_carousel_sale_badge', $html, $post, $product, $wpmozo_product_carousel_args );
 
 	return $html;
+
+}
+
+/**
+ * Replace the text inside a sale badge.
+ *
+ * Works on the badge's span instead of matching WooCommerce's translated "Sale!",
+ * because themes such as Astra print their own badge with their own wording.
+ *
+ * @since 1.1.0
+ * @param string $html The sale badge markup.
+ * @param string $text The escaped text to show instead.
+ * @return string The sale badge markup.
+ */
+function wpmozo_product_carousel_set_badge_text( $html, $text ) {
+
+	return preg_replace_callback(
+		'/(<span\b[^>]*\bonsale\b[^>]*>).*?(<\/span>)/is',
+		function ( $matches ) use ( $text ) {
+			return $matches[1] . $text . $matches[2];
+		},
+		$html,
+		1
+	);
 
 }
 

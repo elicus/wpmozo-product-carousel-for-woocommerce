@@ -9,6 +9,11 @@
  * @subpackage WPMozo_Product_Carousel_For_Woocommerce/includes
  */
 
+// If this file is called directly, abort.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * This class responsible for defining all actions for WP initialization of the plugin.
  *
@@ -56,20 +61,20 @@ class WPMozo_Product_Carousel_Init {
 		);
 		wp_register_style(
 			'wpmozo-block-product-carousel-style',
-			WPMOZO_PRODUCT_CAROUSEL_BLOCKS_DIR_URL . 'product-carousel/assets/css/product-carousel-editor.css',
+			WPMOZO_PRODUCT_CAROUSEL_BLOCKS_DIR_URL . 'product-carousel/assets/css/product-carousel-editor.min.css',
 			array('wp-edit-blocks'),
 			WPMOZO_PRODUCT_CAROUSEL_VERSION,
 		);
 		wp_register_style(
 			'wpmozo-product-carousel-style',
-			WPMOZO_PRODUCT_CAROUSEL_BLOCKS_DIR_URL . 'product-carousel/assets/css/product-carousel.css',
+			WPMOZO_PRODUCT_CAROUSEL_BLOCKS_DIR_URL . 'product-carousel/assets/css/product-carousel.min.css',
 			array(),
 			WPMOZO_PRODUCT_CAROUSEL_VERSION,
 		);
 
 		wp_register_style(
 			'wpmozo-placeholder',
-			WPMOZO_PRODUCT_CAROUSEL_ASSE_DIR_URL . 'placeholder-loading.css',
+			WPMOZO_PRODUCT_CAROUSEL_ASSE_DIR_URL . 'placeholder-loading.min.css',
 			array(),
 			WPMOZO_PRODUCT_CAROUSEL_VERSION
 		);
@@ -84,7 +89,7 @@ class WPMozo_Product_Carousel_Init {
 		);
 		wp_register_style(
 			'wpmozo-magnific-style',
-			WPMOZO_PRODUCT_CAROUSEL_ASSE_DIR_URL . 'frontend/magnific/css/magnific-popup.css',
+			WPMOZO_PRODUCT_CAROUSEL_ASSE_DIR_URL . 'frontend/magnific/css/magnific-popup.min.css',
 			array(),
 			WPMOZO_PRODUCT_CAROUSEL_VERSION,
 		);
@@ -93,7 +98,8 @@ class WPMozo_Product_Carousel_Init {
 		wp_register_script( 'wpmozo-block-product-carousel-script',
 			WPMOZO_PRODUCT_CAROUSEL_PLUGIN_DIR_URL . 'build/index.min.js',
 			array( 'wp-blocks', 'wp-editor', 'wp-element', 'wp-components', 'wp-i18n', 'jquery' ),
-			WPMOZO_PRODUCT_CAROUSEL_VERSION
+			WPMOZO_PRODUCT_CAROUSEL_VERSION,
+			false
 		);
 
 		$all_options = $this->wpmozo_get_all_settings_options();
@@ -110,6 +116,19 @@ class WPMozo_Product_Carousel_Init {
 			'loading'        => esc_html__( 'Loading...', 'wpmozo-product-carousel-for-woocommerce' ),
 			'nonce'          => wp_create_nonce( 'ajax-nonce' ),
 			'products_types' => $products_type_keys,
+			// Screen reader text for Swiper's a11y module, which otherwise only speaks English.
+			'a11y'           => array(
+				'prevSlideMessage'                => __( 'Previous slide', 'wpmozo-product-carousel-for-woocommerce' ),
+				'nextSlideMessage'                => __( 'Next slide', 'wpmozo-product-carousel-for-woocommerce' ),
+				'firstSlideMessage'               => __( 'This is the first slide', 'wpmozo-product-carousel-for-woocommerce' ),
+				'lastSlideMessage'                => __( 'This is the last slide', 'wpmozo-product-carousel-for-woocommerce' ),
+				/* translators: Keep {{index}} as is; it is replaced with the slide number. */
+				'paginationBulletMessage'         => __( 'Go to slide {{index}}', 'wpmozo-product-carousel-for-woocommerce' ),
+				/* translators: Keep {{index}} and {{slidesLength}} as is; they become e.g. "2 / 7". */
+				'slideLabelMessage'               => __( '{{index}} / {{slidesLength}}', 'wpmozo-product-carousel-for-woocommerce' ),
+				'containerRoleDescriptionMessage' => __( 'carousel', 'wpmozo-product-carousel-for-woocommerce' ),
+				'itemRoleDescriptionMessage'      => __( 'slide', 'wpmozo-product-carousel-for-woocommerce' ),
+			),
 		);
 
 		wp_localize_script( 'wpmozo-product-carousel-script', 'wpmozo_carousel_object', $wpmozo_carousel_object );
@@ -273,6 +292,19 @@ class WPMozo_Product_Carousel_Init {
 				'type'    => 'integer',
 				'default' => 3000,
 			),
+			'PauseOnHover'                           => array(
+				'type'    => 'boolean',
+				'default' => false,
+			),
+			// 300 is Swiper's own default, so carousels saved before 1.1.0 keep their pace.
+			'Speed'                                  => array(
+				'type'    => 'integer',
+				'default' => 300,
+			),
+			'Effect'                                 => array(
+				'type'    => 'string',
+				'default' => 'slide',
+			),
 			'Loop'                                   => array(
 				'type'    => 'boolean',
 				'default' => false,
@@ -280,6 +312,10 @@ class WPMozo_Product_Carousel_Init {
 			'ShowNavigation'                         => array(
 				'type'    => 'boolean',
 				'default' => true,
+			),
+			'HideNavigationOnMobile'                 => array(
+				'type'    => 'boolean',
+				'default' => false,
 			),
 			'ShowPagination'                         => array(
 				'type'    => 'boolean',
@@ -345,6 +381,22 @@ class WPMozo_Product_Carousel_Init {
 			'TaxonomiesRelation'                     => array(
 				'type'    => 'string',
 				'default' => 'AND',
+			),
+			'ExcludeCategories'                      => array(
+				'type' => 'array',
+			),
+			// Product IDs for the "Selected Products" view type, in the order they were picked.
+			'IncludeProducts'                        => array(
+				'type'  => 'array',
+				'items' => array( 'type' => 'integer' ),
+			),
+			'ExcludeProducts'                        => array(
+				'type'  => 'array',
+				'items' => array( 'type' => 'integer' ),
+			),
+			'ExcludeCurrentProduct'                  => array(
+				'type'    => 'boolean',
+				'default' => false,
 			),
 			'OutOfStock'                             => array(
 				'type'    => 'boolean',
@@ -638,17 +690,14 @@ class WPMozo_Product_Carousel_Init {
 				'type'    => 'string',
 				'default' => '',
 			),
-			'StockLabelStyledefault'                 => array(
-				'padding'  => '',
-				'margin'   => '',
-				'position' => '',
-			),
 			'StockLabelStyletext'                    => array(
 				'type'    => 'string',
 				'default' => '#ff0000',
 			),
+			// The radius control saves a string when the corners are linked and an
+			// object of corners when they aren't, so every *borderRadius takes both.
 			'StockLabelStyleborderRadius'            => array(
-				'type'    => 'string',
+				'type'    => array( 'string', 'object' ),
 				'default' => '3px',
 			),
 			'StockLabelStyleborder'                  => array(
@@ -709,9 +758,6 @@ class WPMozo_Product_Carousel_Init {
 				'type'    => 'string',
 				'default' => '',
 			),
-			'default'                                => array(
-				'padding' => '',
-			),
 			'AddToCartStyletext'                     => array(
 				'type'    => 'string',
 				'default' => '',
@@ -721,7 +767,7 @@ class WPMozo_Product_Carousel_Init {
 				'default' => '',
 			),
 			'AddToCartStyleborderRadius'             => array(
-				'type'    => '',
+				'type'    => array( 'string', 'object' ),
 				'default' => '',
 			),
 			'AddToCartStyleborder'                   => array(
@@ -774,7 +820,7 @@ class WPMozo_Product_Carousel_Init {
 				'default' => '',
 			),
 			'QuickViewStyleborderRadius'             => array(
-				'type'    => '',
+				'type'    => array( 'string', 'object' ),
 				'default' => '',
 			),
 			'QuickViewStyleborder'                   => array(
@@ -886,8 +932,9 @@ class WPMozo_Product_Carousel_Init {
 				'type'    => 'string',
 				'default' => '',
 			),
-			'QuickViewPriceStyledefault'             => array(
-				'text' => '',
+			'QuickViewPriceStyletext'                => array(
+				'type'    => 'string',
+				'default' => '',
 			),
 			'QuickViewSaleLabelStyleFontSize'        => array(
 				'type'    => 'string',
@@ -972,7 +1019,7 @@ class WPMozo_Product_Carousel_Init {
 				'default' => '#ff0000',
 			),
 			'QuickViewStockLabelStyleborderRadius'   => array(
-				'type'    => 'string',
+				'type'    => array( 'string', 'object' ),
 				'default' => '3px',
 			),
 			'QuickViewStockLabelStyleborder'         => array(
@@ -1042,7 +1089,7 @@ class WPMozo_Product_Carousel_Init {
 				'default' => '',
 			),
 			'QuickViewAddToCartStyleborderRadius'    => array(
-				'type'    => '',
+				'type'    => array( 'string', 'object' ),
 				'default' => '',
 			),
 			'QuickViewAddToCartStyleborder'          => array(
@@ -1095,7 +1142,7 @@ class WPMozo_Product_Carousel_Init {
 				'default' => '',
 			),
 			'QuickViewCloseStyleborderRadius'        => array(
-				'type'    => '',
+				'type'    => array( 'string', 'object' ),
 				'default' => '',
 			),
 			'QuickViewCloseStyleborder'              => array(
@@ -1138,6 +1185,22 @@ class WPMozo_Product_Carousel_Init {
 			array(
 				'label' => __( 'Top Rated Products', 'wpmozo-product-carousel-for-woocommerce' ),
 				'value' => 'top_rated',
+			),
+			array(
+				'label' => __( 'Selected Products', 'wpmozo-product-carousel-for-woocommerce' ),
+				'value' => 'selected',
+			),
+			array(
+				'label' => __( 'Related Products', 'wpmozo-product-carousel-for-woocommerce' ),
+				'value' => 'related',
+			),
+			array(
+				'label' => __( 'Upsells', 'wpmozo-product-carousel-for-woocommerce' ),
+				'value' => 'upsells',
+			),
+			array(
+				'label' => __( 'Cross-sells', 'wpmozo-product-carousel-for-woocommerce' ),
+				'value' => 'cross_sells',
 			),
 		);
 
@@ -1303,6 +1366,37 @@ class WPMozo_Product_Carousel_Init {
 	}
 
 	/**
+	 * Add Documentation and Live Demo links to the plugin's row on the Plugins screen.
+	 *
+	 * The plugin is block-only with no settings page, so this is the one place in
+	 * the dashboard that points people to it.
+	 *
+	 * @since 1.1.0
+	 * @param array  $links       The plugin row meta links.
+	 * @param string $plugin_file Path to the plugin file, relative to the plugins directory.
+	 * @return array The plugin row meta links.
+	 */
+	public function wpmozo_plugin_row_meta( $links, $plugin_file ) {
+
+		if ( plugin_basename( WPMOZO_PRODUCT_CAROUSEL_FILE ) !== $plugin_file ) {
+			return $links;
+		}
+
+		$links[] = sprintf(
+			'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+			esc_url( 'https://wpmozo.com/documentation/wpmozo-product-carousel-for-woocommerce/' ),
+			esc_html__( 'Documentation', 'wpmozo-product-carousel-for-woocommerce' )
+		);
+		$links[] = sprintf(
+			'<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+			esc_url( 'https://wpmozo.com/demo/product-carousel/' ),
+			esc_html__( 'Live Demo', 'wpmozo-product-carousel-for-woocommerce' )
+		);
+
+		return $links;
+	}
+
+	/**
 	 * Add all hooks.
 	 *
 	 * @since 1.0.0
@@ -1314,6 +1408,7 @@ class WPMozo_Product_Carousel_Init {
 		$loader->add_filter( 'block_categories_all', $instance, 'wpmozo_block_category', 10, 2 );
 		$loader->add_action( 'init', $instance, 'wpmozo_register_blocks' );
 		$loader->add_action( 'enqueue_block_editor_assets', $instance, 'wpmozo_add_editor_style' );
+		$loader->add_filter( 'plugin_row_meta', $instance, 'wpmozo_plugin_row_meta', 10, 2 );
 
 	}
 

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T01:31:40+00:00\n"
+"POT-Creation-Date: 2026-12-24T11:53:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpmozo-product-carousel-for-woocommerce\n"
@@ -39,199 +39,159 @@ msgstr ""
 msgid "https://elicus.com"
 msgstr ""
 
-#: includes/blocks/product-carousel/block.php:46
+#: includes/blocks/product-carousel/block.php:47
 msgid "All product components have been deactivated through the display settings."
 msgstr ""
 
-#: includes/blocks/product-carousel/block.php:106
+#: includes/blocks/product-carousel/block.php:107
 msgid "No products found."
 msgstr ""
 
-#: includes/blocks/product-carousel/block.php:108
+#: includes/blocks/product-carousel/block.php:109
 msgid "Choose the products to show under Query Settings."
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:111
+#: includes/class-wpmozo-product-carousel-init.php:116
 msgid "Loading..."
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:116
+#: includes/class-wpmozo-product-carousel-init.php:121
 msgid "Previous slide"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:117
+#: includes/class-wpmozo-product-carousel-init.php:122
 msgid "Next slide"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:118
+#: includes/class-wpmozo-product-carousel-init.php:123
 msgid "This is the first slide"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:119
+#: includes/class-wpmozo-product-carousel-init.php:124
 msgid "This is the last slide"
 msgstr ""
 
 #. translators: Keep {{index}} as is; it is replaced with the slide number.
-#: includes/class-wpmozo-product-carousel-init.php:121
+#: includes/class-wpmozo-product-carousel-init.php:126
 msgid "Go to slide {{index}}"
 msgstr ""
 
 #. translators: Keep {{index}} and {{slidesLength}} as is; they become e.g. "2 / 7".
-#: includes/class-wpmozo-product-carousel-init.php:123
+#: includes/class-wpmozo-product-carousel-init.php:128
 msgid "{{index}} / {{slidesLength}}"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:124
+#: includes/class-wpmozo-product-carousel-init.php:129
 msgid "carousel"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:125
+#: includes/class-wpmozo-product-carousel-init.php:130
 msgid "slide"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1165
-#: includes/class-wpmozo-product-carousel-init.php:1271
+#: includes/class-wpmozo-product-carousel-init.php:1170
+#: includes/class-wpmozo-product-carousel-init.php:1276
 msgid "Default"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1169
+#: includes/class-wpmozo-product-carousel-init.php:1174
 msgid "Featured Products"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1173
+#: includes/class-wpmozo-product-carousel-init.php:1178
 msgid "Sale Products"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1177
+#: includes/class-wpmozo-product-carousel-init.php:1182
 msgid "Best Selling Products"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1181
+#: includes/class-wpmozo-product-carousel-init.php:1186
 msgid "Top Rated Products"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1185
+#: includes/class-wpmozo-product-carousel-init.php:1190
 msgid "Selected Products"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1189
+#: includes/class-wpmozo-product-carousel-init.php:1194
 msgid "Related Products"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1193
+#: includes/class-wpmozo-product-carousel-init.php:1198
 msgid "Upsells"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1197
+#: includes/class-wpmozo-product-carousel-init.php:1202
 msgid "Cross-sells"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1204
+#: includes/class-wpmozo-product-carousel-init.php:1209
 msgid "Date"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1208
+#: includes/class-wpmozo-product-carousel-init.php:1213
 msgid "Modified Date"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1212
+#: includes/class-wpmozo-product-carousel-init.php:1217
 msgid "Menu Order"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1216
+#: includes/class-wpmozo-product-carousel-init.php:1221
 msgid "Title"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1220
+#: includes/class-wpmozo-product-carousel-init.php:1225
 msgid "Slug"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1224
+#: includes/class-wpmozo-product-carousel-init.php:1229
 msgid "Id"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1228
+#: includes/class-wpmozo-product-carousel-init.php:1233
 msgid "Random"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1232
+#: includes/class-wpmozo-product-carousel-init.php:1237
 msgid "Stock Status"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1236
+#: includes/class-wpmozo-product-carousel-init.php:1241
 msgid "Price"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1240
+#: includes/class-wpmozo-product-carousel-init.php:1245
 msgid "None"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1260
+#: includes/class-wpmozo-product-carousel-init.php:1265
 msgid "Sale Label"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1264
+#: includes/class-wpmozo-product-carousel-init.php:1269
 msgid "Sale Percentage"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1275
+#: includes/class-wpmozo-product-carousel-init.php:1280
 msgid "Layout 1"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1279
+#: includes/class-wpmozo-product-carousel-init.php:1284
 msgid "Layout 2"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1338
+#: includes/class-wpmozo-product-carousel-init.php:1343
 msgid "WPMozo"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1383
+#: includes/class-wpmozo-product-carousel-init.php:1388
 msgid "Documentation"
 msgstr ""
 
-#: includes/class-wpmozo-product-carousel-init.php:1388
+#: includes/class-wpmozo-product-carousel-init.php:1393
 msgid "Live Demo"
-msgstr ""
-
-#: includes/class-wpmozo-product-carousel-notice.php:137
-msgid "Done. Check your inbox."
-msgstr ""
-
-#: includes/class-wpmozo-product-carousel-notice.php:138
-msgid "That didn't work. Please try again in a moment."
-msgstr ""
-
-#: includes/class-wpmozo-product-carousel-notice.php:144
-msgid "Enjoying WPMozo Product Carousel for WooCommerce? A review on WordPress.org helps us a lot."
-msgstr ""
-
-#: includes/class-wpmozo-product-carousel-notice.php:146
-msgid "Leave a review"
-msgstr ""
-
-#: includes/class-wpmozo-product-carousel-notice.php:147
-msgid "Maybe later"
-msgstr ""
-
-#: includes/class-wpmozo-product-carousel-notice.php:151
-msgid "I already did"
-msgstr ""
-
-#: includes/class-wpmozo-product-carousel-notice.php:155
-msgid "Don't ask again"
-msgstr ""
-
-#: includes/class-wpmozo-product-carousel-notice.php:160
-msgid "Want setup tips and release news for WPMozo Product Carousel for WooCommerce by email?"
-msgstr ""
-
-#: includes/class-wpmozo-product-carousel-notice.php:163
-msgid "Send me tips"
-msgstr ""
-
-#: includes/class-wpmozo-product-carousel-notice.php:164
-msgid "One or two emails a month. Unsubscribe any time."
 msgstr ""
 
 #: build/index.js:24

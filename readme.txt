@@ -123,12 +123,10 @@ While automatic updates typically occur without a hitch, it's always wise to bac
 
 Should you run into any display issues with the carousel after updating, it may help to flush the permalinks. To do this, go to **WordPress** > **Settings** > **Permalinks** and click “**Save**.” This action often resolves any permalink-related issues post-update.
 
-== External services ==
-This plugin connects to wpmozo.com only if you ask it to, to sign you up for setup tips and release news by email.
+== Source Code ==
+Every minified file in the plugin has its readable version next to it, under the same name without `.min`.
 
-Seven days after activation, a notice on the Plugins screen offers the sign-up, with your admin email address filled in. Nothing is sent until you click "Send me tips". When you do, the plugin sends the email address you entered, the plugin's name and version, and your site's address to https://wpmozo.com/wp-json/wpmozo/v1/subscribe. Nothing else is sent, and nothing is sent again after that.
-
-This service is provided by WPMozo: [Terms of Service](https://wpmozo.com/terms-of-service/), [Privacy Policy](https://wpmozo.com/privacy-policy/).
+The block editor script, `build/index.min.js`, is compiled from the `src` folder with @wordpress/scripts. To build it yourself, run `npm install` and then `npm run build` in the plugin folder. The build writes `build/index.js`, which ships as `build/index.min.js`.
 
 == Upgrade Notice ==
 = 1.1.0 =
@@ -138,12 +136,14 @@ Adds hand-picked, related, upsell and cross-sell carousels, transition speed and
 #### FontAwesome
 -----------
 - File Location: /assets/frontend/fontawesome/all.min.css
+- Readable version: /assets/frontend/fontawesome/all.css
 - License: MIT
 
 #### Magnific Popup
 -----------
-- File Location: /assets/frontend/magnific/css/magnific-popup.css
+- File Location: /assets/frontend/magnific/css/magnific-popup.min.css
 - File Location: /assets/frontend/magnific/js/jquery.magnific-popup.min.js
+- Readable versions: /assets/frontend/magnific/css/magnific-popup.css and /assets/frontend/magnific/js/jquery.magnific-popup.js
 - License: MIT
 
 The MIT License (MIT)
@@ -159,6 +159,7 @@ The software is provided "as is", without warranty of any kind, express or impli
 ------
 - File Location: /assets/frontend/swiper/css/swiper-bundle.min.css
 - File Location: /assets/frontend/swiper/js/swiper-bundle.min.js
+- Readable versions: /assets/frontend/swiper/css/swiper-bundle.css and /assets/frontend/swiper/js/swiper-bundle.js
 - License: MIT
 - License URI: https://opensource.org/licenses/MIT
 
@@ -172,7 +173,7 @@ The software is provided "as is", without warranty of any kind, express or impli
 
 == Changelog ==
 = 1.1.0 =
-Release date: 23rd December 2026
+Release date: 25th December 2026
 * NEW: Selected Products view type, to hand-pick the products a carousel shows and their order.
 * NEW: Related Products, Upsells and Cross-sells view types for product pages.
 * NEW: Astra and Divi theme support, on the frontend and in the editor preview.
@@ -183,14 +184,13 @@ Release date: 23rd December 2026
 * ADDED: Hide Arrows on Mobile option, for screens under 480px wide.
 * ADDED: Separate colors for active and inactive pagination bullets, and for the progress bar's fill and track.
 * ADDED: Documentation and Live Demo links in the plugin's row on the Plugins screen.
-* ADDED: Dismissible review and email opt-in notice on the Plugins screen, which sends nothing unless you click "Send me tips".
 * IMPROVEMENT: Tested with WordPress 7.2 and WooCommerce 11.3.
 * IMPROVEMENT: The plugin now requires PHP 7.4 or newer.
 * IMPROVEMENT: Declared compatibility with WooCommerce High-Performance Order Storage (HPOS) and the Cart and Checkout blocks.
 * IMPROVEMENT: The arrow keys move the carousel while it has keyboard focus.
 * IMPROVEMENT: Autoplay pauses while a product has focus, and does not start for visitors who prefer reduced motion.
 * IMPROVEMENT: The screen reader labels can now be translated.
-* IMPROVEMENT: The source of the block's script is now included in the plugin, in the src folder.
+* IMPROVEMENT: The plugin now includes the readable version of every minified script and stylesheet, and the block's source in the src folder.
 * FIXED: Improved security by blocking direct access to more of the plugin's PHP files.
 * FIXED: Resolved an issue where a carousel without a saved block ID could show a PHP warning.
 * FIXED: Resolved an issue where slides were off-center and cut off on themes that add a left margin to lists, such as Astra.

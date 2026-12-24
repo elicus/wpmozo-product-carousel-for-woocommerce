@@ -61,20 +61,20 @@ class WPMozo_Product_Carousel_Init {
 		);
 		wp_register_style(
 			'wpmozo-block-product-carousel-style',
-			WPMOZO_PRODUCT_CAROUSEL_BLOCKS_DIR_URL . 'product-carousel/assets/css/product-carousel-editor.css',
+			WPMOZO_PRODUCT_CAROUSEL_BLOCKS_DIR_URL . 'product-carousel/assets/css/product-carousel-editor.min.css',
 			array('wp-edit-blocks'),
 			WPMOZO_PRODUCT_CAROUSEL_VERSION,
 		);
 		wp_register_style(
 			'wpmozo-product-carousel-style',
-			WPMOZO_PRODUCT_CAROUSEL_BLOCKS_DIR_URL . 'product-carousel/assets/css/product-carousel.css',
+			WPMOZO_PRODUCT_CAROUSEL_BLOCKS_DIR_URL . 'product-carousel/assets/css/product-carousel.min.css',
 			array(),
 			WPMOZO_PRODUCT_CAROUSEL_VERSION,
 		);
 
 		wp_register_style(
 			'wpmozo-placeholder',
-			WPMOZO_PRODUCT_CAROUSEL_ASSE_DIR_URL . 'placeholder-loading.css',
+			WPMOZO_PRODUCT_CAROUSEL_ASSE_DIR_URL . 'placeholder-loading.min.css',
 			array(),
 			WPMOZO_PRODUCT_CAROUSEL_VERSION
 		);
@@ -89,7 +89,7 @@ class WPMozo_Product_Carousel_Init {
 		);
 		wp_register_style(
 			'wpmozo-magnific-style',
-			WPMOZO_PRODUCT_CAROUSEL_ASSE_DIR_URL . 'frontend/magnific/css/magnific-popup.css',
+			WPMOZO_PRODUCT_CAROUSEL_ASSE_DIR_URL . 'frontend/magnific/css/magnific-popup.min.css',
 			array(),
 			WPMOZO_PRODUCT_CAROUSEL_VERSION,
 		);

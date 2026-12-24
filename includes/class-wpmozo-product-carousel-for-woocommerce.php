@@ -125,11 +125,6 @@ class WPMozo_Product_Carousel_For_Woocommerce {
 		$this->classes['i18n'] = $wpmozo_i18n;
 		$this->classes['init'] = $wpmozo_init;
 
-		if ( is_admin() ) {
-			include_once WPMOZO_PRODUCT_CAROUSEL_INC_DIR_PATH . 'class-wpmozo-product-carousel-notice.php';
-			$this->classes['notice'] = new WPMozo_Product_Carousel_Notice();
-		}
-
 	}
 
 	/**

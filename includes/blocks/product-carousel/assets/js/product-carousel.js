@@ -282,7 +282,8 @@
 		}
 	);
 
-	$( '.wpmozo-quick-view-button' ).click(
+	$( '.wpmozo-quick-view-button' ).on(
+		'click',
 		function(e){
 
 			e.preventDefault();

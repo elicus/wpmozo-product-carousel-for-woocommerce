@@ -1,7 +1,7 @@
 Changelog for WPMozo Product Carousel for WooCommerce
 
 = 1.1.0 =
-Release date: 23rd December 2026
+Release date: 25th December 2026
 * NEW: Selected Products view type, to hand-pick the products a carousel shows and their order.
 * NEW: Related Products, Upsells and Cross-sells view types for product pages.
 * NEW: Astra and Divi theme support, on the frontend and in the editor preview.
@@ -12,14 +12,13 @@ Release date: 23rd December 2026
 * ADDED: Hide Arrows on Mobile option, for screens under 480px wide.
 * ADDED: Separate colors for active and inactive pagination bullets, and for the progress bar's fill and track.
 * ADDED: Documentation and Live Demo links in the plugin's row on the Plugins screen.
-* ADDED: Dismissible review and email opt-in notice on the Plugins screen, which sends nothing unless you click "Send me tips".
 * IMPROVEMENT: Tested with WordPress 7.2 and WooCommerce 11.3.
 * IMPROVEMENT: The plugin now requires PHP 7.4 or newer.
 * IMPROVEMENT: Declared compatibility with WooCommerce High-Performance Order Storage (HPOS) and the Cart and Checkout blocks.
 * IMPROVEMENT: The arrow keys move the carousel while it has keyboard focus.
 * IMPROVEMENT: Autoplay pauses while a product has focus, and does not start for visitors who prefer reduced motion.
 * IMPROVEMENT: The screen reader labels can now be translated.
-* IMPROVEMENT: The source of the block's script is now included in the plugin, in the src folder.
+* IMPROVEMENT: The plugin now includes the readable version of every minified script and stylesheet, and the block's source in the src folder.
 * FIXED: Improved security by blocking direct access to more of the plugin's PHP files.
 * FIXED: Resolved an issue where a carousel without a saved block ID could show a PHP warning.
 * FIXED: Resolved an issue where slides were off-center and cut off on themes that add a left margin to lists, such as Astra.
